@@ -21,19 +21,12 @@ export const eventConfig = {
   media: {
     /** The still photo on the first screen: vertical for phones, horizontal for wide screens. */
     heroPhoto: { mobile: 'media/madina-light-mobile.webp', desktop: 'media/madina-light-desktop.webp' },
-    /** Moving dusty rose silk under the text of the first screen. */
-    heroSilk: {
-      videoMobile: 'media/rose-silk-mobile.mp4',
-      videoDesktop: 'media/rose-silk-desktop.mp4',
-      posterMobile: 'media/rose-silk-mobile.jpg',
-      posterDesktop: 'media/rose-silk-desktop.jpg',
-    },
-    /** Moving silk behind everything below the first screen. */
+    /** Moving dusty rose silk behind the whole page. */
     silk: {
-      videoMobile: 'media/ivory-mobile.mp4',
-      videoDesktop: 'media/ivory-desktop.mp4',
-      posterMobile: 'media/ivory-mobile.jpg',
-      posterDesktop: 'media/ivory-desktop.jpg',
+      videoMobile: 'media/silk-mobile.mp4',
+      videoDesktop: 'media/silk-desktop.mp4',
+      posterMobile: 'media/silk-mobile.jpg',
+      posterDesktop: 'media/silk-desktop.jpg',
     },
   },
 

@@ -1,17 +1,11 @@
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
 import { eventConfig } from '../config/event.config';
-import { SilkFilm } from './SilkFilm';
 
-const { heroPhoto, heroSilk } = eventConfig.media;
+const { heroPhoto } = eventConfig.media;
 
-/** The still photo on the first screen. Its edges melt into flowing dusty rose silk under the text. */
+/** The still photo on the first screen. Its edges melt into the silk that flows behind the whole page. */
 export function HeroPhoto() {
-  const box = useRef<HTMLDivElement>(null);
-  const visible = useInView(box);
   return (
-    <div ref={box} className="absolute inset-0 overflow-hidden bg-rose" aria-hidden="true">
-      <SilkFilm files={heroSilk} visible={visible} />
+    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       <div className="hero-veil absolute inset-0" />
       <picture>
         <source media="(orientation: portrait)" srcSet={heroPhoto.mobile} />

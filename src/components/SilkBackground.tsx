@@ -1,23 +1,40 @@
-import { useEffect, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { eventConfig } from '../config/event.config';
-import { SilkFilm } from './SilkFilm';
 
-/** Ivory silk, fixed behind every section below the first screen. */
+const { silk } = eventConfig.media;
+
+/**
+ * Slowly flowing dusty rose silk, one piece fixed behind the whole page. The film loops without a seam
+ * and stops while the tab is hidden. A still takes its place under reduced motion.
+ */
 export function SilkBackground() {
-  const [visible, setVisible] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const still = useReducedMotion() || !eventConfig.movingBackground;
+  const [portrait] = useState(() => window.matchMedia('(orientation: portrait)').matches);
 
   useEffect(() => {
-    // The first screen covers this silk completely at the top of the page.
-    const update = () => setVisible(window.scrollY > window.innerHeight * 0.1);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
+    const element = video.current;
+    if (!element) return;
+    element.muted = true;
+    element.playbackRate = 1.3;
+    const sync = () => {
+      if (document.hidden) element.pause();
+      else void element.play().catch(() => undefined);
+    };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, [still]);
 
+  const poster = portrait ? silk.posterMobile : silk.posterDesktop;
+  const fill = 'absolute inset-0 size-full object-cover';
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <SilkFilm files={eventConfig.media.silk} visible={visible} />
-      <div className="absolute inset-0 bg-champagne/45" />
+      <img src={poster} alt="" className={fill} />
+      {!still && (
+        <video ref={video} src={portrait ? silk.videoMobile : silk.videoDesktop} poster={poster} muted loop playsInline preload="auto" disablePictureInPicture className={fill} />
+      )}
     </div>
   );
 }
