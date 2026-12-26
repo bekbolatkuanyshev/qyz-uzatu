@@ -18,9 +18,9 @@ Replace these files in `public/media`, keeping the names:
 | --- | --- | --- |
 | `madina-mobile.webp` | vertical, 1280×1600 | under 300 KB |
 | `madina-desktop.webp` | horizontal, 2300×1400 | under 400 KB |
-| `og-soft.jpg` | 1200×630 | the picture WhatsApp shows with the link |
+| `og-rose.jpg` | 1200×630 | the picture WhatsApp shows with the link |
 
-`og-soft.jpg` is a picture, so redo it if the names or date change.
+`og-rose.jpg` is a picture, so redo it if the names or date change.
 
 The first screen shows Мадина's photo, without motion. Text sits in the lower half on phones and on the left on wide screens, so keep the person near the top centre or on the right. `ivory-*` is the moving background of the other sections.
 
