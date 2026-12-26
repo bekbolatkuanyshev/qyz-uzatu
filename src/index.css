@@ -87,7 +87,7 @@
     stroke-dasharray: 1;
     animation: draw 2.4s cubic-bezier(0.5, 0, 0.2, 1) 0.2s backwards;
   }
-  /* ---- Section motion. Everything waits for .is-seen, set once by InView / Words / ProgramStep. ---- */
+  /* ---- Section motion. Everything waits for .is-seen, set once by InView / Words. ---- */
   .word {
     display: inline-block;
     opacity: 0;
@@ -119,32 +119,6 @@
   }
   .draw-in.is-seen .hairline {
     transform: none;
-  }
-  .step-line {
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
-  }
-  .step-icon {
-    transform: scale(0.8);
-    opacity: 0.35;
-    transition: transform 0.9s cubic-bezier(0.2, 1.3, 0.4, 1), opacity 0.6s, background-color 0.9s, box-shadow 0.9s;
-  }
-  .step-text {
-    opacity: 0;
-    transform: translateX(18px);
-    transition: opacity 0.6s ease-out 0.1s, transform 0.6s cubic-bezier(0.22, 0.7, 0.25, 1) 0.1s;
-  }
-  .step.is-seen .step-line,
-  .step.is-seen .step-text {
-    opacity: 1;
-    transform: none;
-  }
-  .step.is-seen .step-icon {
-    opacity: 1;
-    transform: none;
-    background-color: rgba(198, 165, 107, 0.12);
-    box-shadow: 0 0 34px -4px rgba(198, 165, 107, 0.45);
   }
   /* The clip sits inside the observed box: Chrome does not report a fully clipped box as visible. */
   .map-open > a > * {
@@ -268,10 +242,10 @@
     animation: none !important;
     transition: none !important;
   }
-  .word, .step-icon, .step-text, .step-line, .stagger > *, .hairline, .map-pin, .map-open > a > * {
+  .word, .stagger > *, .hairline, .map-pin, .map-open > a > * {
     transform: none !important;
   }
-  .word, .step-icon, .step-text, .step-line, .stagger > *, .hairline, .map-pin, .map-open > a > *, .draw-in svg path, .map-route {
+  .word, .stagger > *, .hairline, .map-pin, .map-open > a > *, .draw-in svg path, .map-route {
     opacity: 1 !important;
     filter: none !important;
     clip-path: none !important;

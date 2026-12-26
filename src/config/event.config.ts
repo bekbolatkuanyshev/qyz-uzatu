@@ -2,12 +2,6 @@
  * EVERYTHING ABOUT THE CELEBRATION IS EDITED HERE.
  * No other file contains dates, names, places or texts.
  */
-export type ProgramIcon = 'welcome' | 'ceremony' | 'wishes' | 'party';
-
-export interface ProgramItem {
-  time: string;
-  icon: ProgramIcon;
-}
 export type Language = 'kk' | 'en';
 
 export const eventConfig = {
@@ -44,13 +38,6 @@ export const eventConfig = {
 
 
   /** Hours of the evening. Titles and descriptions are in the texts below, under the same icon name. */
-  program: [
-    { time: '19:00', icon: 'welcome' },
-    { time: '20:00', icon: 'ceremony' },
-    { time: '21:00', icon: 'wishes' },
-    { time: '22:00', icon: 'party' },
-  ] satisfies ProgramItem[],
-
   rsvp: { maxGuests: 10, maxMessageLength: 500 },
 };
 
@@ -78,15 +65,6 @@ const kk = {
     /** [for 1, for other numbers] */
     units: { days: ['күн', 'күн'], hours: ['сағат', 'сағат'], minutes: ['минут', 'минут'], seconds: ['секунд', 'секунд'] },
     finished: 'Той басталды!',
-  },
-  program: {
-    heading: 'Той бағдарламасы',
-    items: {
-      welcome: { title: 'Қонақтарды қарсы алу', description: 'Қонақтарымызды қарсы алып, естелік суретке түсеміз.' },
-      ceremony: { title: 'Қыз ұзату салтанаты', description: 'Аяулы қызымызды ақ батамен шығарып салатын салтанатты сәт.' },
-      wishes: { title: 'Ақ тілектер мен құттықтаулар', description: 'Туған-туыс пен дос-жаранның жүрекжарды лебіздері.' },
-      party: { title: 'Мерекелік кеш', description: 'Ән мен биге толы көңілді кеш.' },
-    },
   },
   location: { heading: 'Мерекелік кештің мекенжайы', cta: '2ГИС-те ашу', street: 'Сұлтан Бейбарыс даңғылы' },
   rsvp: {
@@ -142,15 +120,6 @@ const en: SiteText = {
     heading: 'Until the celebration',
     units: { days: ['day', 'days'], hours: ['hour', 'hours'], minutes: ['minute', 'minutes'], seconds: ['second', 'seconds'] },
     finished: 'The celebration has begun!',
-  },
-  program: {
-    heading: 'The evening',
-    items: {
-      welcome: { title: 'Welcoming the guests', description: 'We greet our guests and take photographs together.' },
-      ceremony: { title: 'Qyz Uzatu ceremony', description: 'The moment we give our dear daughter our blessing and see her off.' },
-      wishes: { title: 'Wishes and congratulations', description: 'Heartfelt words from family and friends.' },
-      party: { title: 'Festive evening', description: 'A joyful evening of song and dance.' },
-    },
   },
   location: { heading: 'Where we celebrate', cta: 'Open in 2GIS', street: 'Sultan Beibarys Avenue' },
   rsvp: {

@@ -6,7 +6,6 @@ import { Countdown } from './components/sections/Countdown';
 import { Hero } from './components/sections/Hero';
 import { Invitation } from './components/sections/Invitation';
 import { Location } from './components/sections/Location';
-import { Program } from './components/sections/Program';
 import { Rsvp } from './components/sections/Rsvp';
 
 export function App() {
@@ -18,7 +17,6 @@ export function App() {
         <Hero />
         <Invitation />
         <Countdown />
-        <Program />
         <Location />
         <Rsvp />
         <Closing />
