@@ -3,6 +3,7 @@ import { eventConfig } from '../../config/event.config';
 import { formatEventDate } from '../../lib/date';
 import { useLanguage } from '../../lib/language';
 import { HeroPhoto } from '../HeroPhoto';
+import { LanguageSwitch } from '../LanguageSwitch';
 import { ButtonLink } from '../ui/Button';
 import { Ornament } from '../ui/Ornament';
 
@@ -20,6 +21,7 @@ export function Hero() {
   return (
     <section id="home" className="relative flex min-h-svh flex-col justify-end overflow-hidden px-5 pt-40 pb-9 landscape:justify-center landscape:pt-28 landscape:pb-14">
       <HeroPhoto />
+      <LanguageSwitch />
       <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center landscape:items-start landscape:text-left">
         <Ornament draw className="hidden w-20 text-bronze landscape:block" />
         <motion.h1 {...rise(0)} className="gold-text landscape:mt-5 font-display text-[clamp(3.5rem,20vw,9rem)] landscape:-ml-[0.06em] landscape:text-[clamp(3.4rem,9.5vw,9rem)] whitespace-nowrap">

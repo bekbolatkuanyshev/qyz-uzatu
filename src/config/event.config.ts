@@ -61,7 +61,6 @@ const kk = {
   hosts: 'Ахмет – Батима',
   address: 'Атырау қаласы, Сұлтан Бейбарыс даңғылы, 460',
   months: ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'],
-  nav: { home: 'Басты бет', program: 'Бағдарлама', location: 'Мекенжай', openMenu: 'Мәзір', closeMenu: 'Жабу' },
   hero: {
     subtitle:
       'Өміріміздің ең ерекше сәттерінің бірінде сіздерді ортамыздан көру біз үшін үлкен қуаныш.',
@@ -127,7 +126,6 @@ const en: SiteText = {
   hosts: 'Akhmet & Batima',
   address: '460 Sultan Beibarys Avenue, Atyrau',
   months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-  nav: { home: 'Home', program: 'Programme', location: 'Venue', openMenu: 'Menu', closeMenu: 'Close' },
   hero: {
     subtitle: 'It would be a great joy to have you with us at one of the most special moments of our lives.',
     cta: 'Accept the invitation',

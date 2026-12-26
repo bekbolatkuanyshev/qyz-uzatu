@@ -1,6 +1,5 @@
 import { MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './lib/language';
-import { Navbar } from './components/Navbar';
 import { SilkBackground } from './components/SilkBackground';
 import { Closing } from './components/sections/Closing';
 import { Countdown } from './components/sections/Countdown';
@@ -14,7 +13,6 @@ export function App() {
   return (
     <LanguageProvider>
     <MotionConfig reducedMotion="user">
-      <Navbar />
       <SilkBackground />
       <main>
         <Hero />

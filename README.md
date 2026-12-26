@@ -8,7 +8,7 @@ Everything is in `src/config/event.config.ts`: names, date and time, venue, prog
 
 ## Languages
 
-The site opens in Kazakh, with an EN button in the menu bar. The guest's choice is remembered. To send someone the English version directly, add `?lang=en` to the address. Both texts are at the bottom of `event.config.ts`.
+The site opens in Kazakh, with a small ҚАЗ / EN switch in the corner of the first screen. The guest's choice is remembered. To send someone the English version directly, add `?lang=en` to the address. Both texts are at the bottom of `event.config.ts`.
 
 ## Use your own photo
 
