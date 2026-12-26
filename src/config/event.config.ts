@@ -131,10 +131,11 @@ const en: SiteText = {
     cta: 'Accept the invitation',
   },
   invitation: {
-    heading: 'Dear guests,',
+    heading: 'Dear Guests,',
     paragraphs: [
-      'We warmly invite you to the Qyz Uzatu of our beloved daughter, the Kazakh celebration in which a family sees its daughter off to her new life. It would be an honour to welcome you at our festive table.',
-      'Your presence and your kind wishes on this happy day will mean a great deal to us.',
+      'We warmly invite you to join us for the Qyz Uzatu ceremony of our beloved daughter — a cherished Kazakh tradition marking the beginning of a new chapter in her life as she embarks on her own journey.',
+      'It would be our greatest honour to have you with us on this special occasion and welcome you to share in this beautiful celebration.',
+      'Your presence, warm wishes, and blessings will mean the world to us.',
     ],
   },
   countdown: {
