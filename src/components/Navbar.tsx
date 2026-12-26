@@ -15,7 +15,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [overPage, setOverPage] = useState(false);
 
-  // Beige glass over the film, dark glass over the page and behind the open menu.
+  // Beige glass over the photo, dark glass over the page and behind the open menu.
   const light = !overPage && !open;
 
   useEffect(() => {

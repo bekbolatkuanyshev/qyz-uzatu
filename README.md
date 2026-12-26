@@ -10,20 +10,19 @@ Everything is in `src/config/event.config.ts`: names, date and time, venue, prog
 
 The site opens in Kazakh, with an EN button in the menu bar. The guest's choice is remembered. To send someone the English version directly, add `?lang=en` to the address. Both texts are at the bottom of `event.config.ts`.
 
-## Use your own video
+## Use your own photo
 
 Replace these files in `public/media`, keeping the names:
 
 | File | Shape | Aim for |
 | --- | --- | --- |
-| `hero-beige-mobile.mp4` | vertical, 720×1280 | 8–15 s, under 2 MB, no sound |
-| `hero-beige-desktop.mp4` | horizontal, 1280×720 | 8–15 s, under 4 MB, no sound |
-| `hero-beige-mobile.jpg`, `hero-beige-desktop.jpg` | a still from each video | under 100 KB |
+| `hero-photo-mobile.jpg` | vertical, 1080×1920 | under 250 KB |
+| `hero-photo-desktop.jpg` | horizontal, 1920×1080 | under 300 KB |
 | `og-gold.jpg` | 1200×630 | the picture WhatsApp shows with the link |
 
 `og-gold.jpg` is a picture, so redo it if the names or date change.
 
-The film on the first screen is made from Мадина's photo. Text sits in the lower half on phones and on the left on wide screens, so keep the person near the top centre or on the right. `silk-*` and `ivory-*` are the moving backgrounds of the other sections.
+The first screen shows Мадина's photo, without motion. Text sits in the lower half on phones and on the left on wide screens, so keep the person near the top centre or on the right. `silk-*` and `ivory-*` are the moving backgrounds of the other sections.
 
 ## Turn on RSVP (Supabase)
 

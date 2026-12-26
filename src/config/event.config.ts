@@ -25,10 +25,8 @@ export const eventConfig = {
 
   /** Replace the files in public/media, or put full https:// addresses here. */
   media: {
-    videoMobile: 'media/hero-beige-mobile.mp4',
-    videoDesktop: 'media/hero-beige-desktop.mp4',
-    posterMobile: 'media/hero-beige-mobile.jpg',
-    posterDesktop: 'media/hero-beige-desktop.jpg',
+    /** The still photo on the first screen: vertical for phones, horizontal for wide screens. */
+    heroPhoto: { mobile: 'media/hero-photo-mobile.jpg', desktop: 'media/hero-photo-desktop.jpg' },
     /** Moving silk behind the other sections: dark ones, and the ivory invitation. */
     silk: {
       dark: {
@@ -44,11 +42,6 @@ export const eventConfig = {
         posterDesktop: 'media/ivory-desktop.jpg',
       },
     },
-    /**
-     * 0: the film repeats without any transition (its end matches its start).
-     * For footage that does not loop by itself, try 1: it then softens into the still picture, never into black.
-     */
-    fadeSeconds: 0,
   },
 
   /** false removes every қошқар мүйіз ornament from the site. */

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { eventConfig } from '../../config/event.config';
 import { formatEventDate } from '../../lib/date';
 import { useLanguage } from '../../lib/language';
-import { BackgroundVideo } from '../BackgroundVideo';
+import { HeroPhoto } from '../HeroPhoto';
 import { ButtonLink } from '../ui/Button';
 import { Ornament } from '../ui/Ornament';
 
@@ -19,13 +19,13 @@ export function Hero() {
   const date = formatEventDate(eventConfig.startsAt, text.months);
   return (
     <section id="home" className="relative flex min-h-svh flex-col justify-end overflow-hidden px-5 pt-40 pb-9 landscape:justify-center landscape:pt-28 landscape:pb-14">
-      <BackgroundVideo />
+      <HeroPhoto />
       <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center landscape:items-start landscape:text-left">
         <Ornament draw className="hidden w-20 text-bronze landscape:block" />
         <motion.p {...rise(0)} className="max-w-[19rem] landscape:mt-7 text-[0.8125rem] leading-relaxed font-medium tracking-[0.14em] text-balance text-cocoa uppercase sm:max-w-none">
           {hero.label}
         </motion.p>
-        <motion.h1 {...rise(1)} className="gold-text gold-sweep bronze-text mt-1 font-display text-[clamp(3.5rem,20vw,9rem)] landscape:-ml-[0.06em] landscape:text-[clamp(3.4rem,9.5vw,9rem)] whitespace-nowrap">
+        <motion.h1 {...rise(1)} className="gold-text bronze-text mt-1 font-display text-[clamp(3.5rem,20vw,9rem)] landscape:-ml-[0.06em] landscape:text-[clamp(3.4rem,9.5vw,9rem)] whitespace-nowrap">
           {text.title}
         </motion.h1>
         <motion.p {...rise(2)} className="mt-1 font-display text-[2.75rem] text-cocoa sm:text-6xl">
@@ -42,7 +42,7 @@ export function Hero() {
           {hero.subtitle}
         </motion.p>
         <motion.div {...rise(5)} className="mt-7">
-          <ButtonLink variant="bronze" href="#rsvp" className="sheen">{hero.cta}</ButtonLink>
+          <ButtonLink variant="bronze" href="#rsvp">{hero.cta}</ButtonLink>
         </motion.div>
       </div>
     </section>

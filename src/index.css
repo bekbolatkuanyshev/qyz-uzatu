@@ -233,19 +233,8 @@
   .digit-out { animation: digit-out 0.6s cubic-bezier(0.22, 0.7, 0.25, 1) forwards; }
 
   /* Light passing over gold and glass. */
-  .gold-sweep {
-    background-image:
-      linear-gradient(105deg, transparent 44%, rgba(255, 255, 255, 0.95) 50%, transparent 56%),
-      linear-gradient(170deg, #f8efdc 15%, #e4cc9d 55%, #c6a56b 95%);
-    background-size: 300% 100%, 100% 100%;
-    background-position: 100% 0, 0 0;
-    background-repeat: no-repeat;
-    animation: sweep 9s ease-in-out 2s infinite;
-  }
   .bronze-text {
-    background-image:
-      linear-gradient(105deg, transparent 44%, rgb(214 160 82 / .95) 50%, transparent 56%),
-      linear-gradient(170deg, #96601f 15%, #7d4d1a 55%, #623a14 95%);
+    background-image: linear-gradient(170deg, #96601f 15%, #7d4d1a 55%, #623a14 95%);
   }
   .bronze-surface {
     background-image: linear-gradient(120deg, #744619, #966029 50%, #744619);
@@ -279,10 +268,6 @@
 @keyframes digit-out {
   to { transform: translateY(-80%); opacity: 0; }
 }
-@keyframes sweep {
-  0% { background-position: 100% 0, 0 0; }
-  30%, 100% { background-position: 0 0, 0 0; }
-}
 @keyframes sheen {
   0% { transform: translateX(-110%); }
   28%, 100% { transform: translateX(110%); }
@@ -314,9 +299,6 @@
   }
   .word {
     filter: none;
-  }
-  .gold-sweep {
-    animation-iteration-count: 1;
   }
 }
 

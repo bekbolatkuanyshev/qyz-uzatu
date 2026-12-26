@@ -4,7 +4,7 @@ import { eventConfig } from '../config/event.config';
 
 const COUNT = 26;
 
-/** The dust from the opening film, carried through the page. It floats above backgrounds and below text. */
+/** Gold dust drifting through the page below the first screen. It floats above backgrounds and below text. */
 export function GoldDust() {
   const ref = useRef<HTMLCanvasElement>(null);
   // Phones already get the dust inside the silk film; a second animated layer only slows them down.

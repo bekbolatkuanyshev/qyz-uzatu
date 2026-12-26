@@ -25,7 +25,7 @@ export function SilkBackground({ tone, scope }: Props) {
 
   useEffect(() => {
     if (scope === 'page') {
-      // The opening film covers this one completely at the top of the page.
+      // The opening photo covers this one completely at the top of the page.
       const update = () => {
         const past = window.scrollY > window.innerHeight * 0.9;
         setVisible(past);
