@@ -11,7 +11,7 @@ import { Location } from './components/sections/Location';
 import { Program } from './components/sections/Program';
 import { Rsvp } from './components/sections/Rsvp';
 
-export function App({ liveMap = true }: { liveMap?: boolean }) {
+export function App() {
   return (
     <LanguageProvider>
     <MotionConfig reducedMotion="user">
@@ -23,7 +23,7 @@ export function App({ liveMap = true }: { liveMap?: boolean }) {
         <Invitation />
         <Countdown />
         <Program />
-        <Location liveMap={liveMap} />
+        <Location />
         <Rsvp />
         <Closing />
       </main>

@@ -1,32 +1,28 @@
-import { MapPin } from 'lucide-react';
 import { eventConfig } from '../config/event.config';
-import { googleMapsEmbedUrl } from '../lib/maps';
+import { useLanguage } from '../lib/language';
 
-/**
- * Live Google map, toned to match the site. The drawn plan underneath shows while it loads,
- * and stays in places that do not allow embedded maps (`live={false}`).
- */
-export function MapPreview({ live = true }: { live?: boolean }) {
+/** Plan of the streets around the venue, drawn to scale. Opens the venue in 2GIS. */
+export function MapPreview() {
+  const { location } = useLanguage().text;
   return (
-    <div className="relative h-full min-h-72 overflow-hidden bg-[#100e0c]">
+    <a href={eventConfig.venue.mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`${eventConfig.venue.name}: ${location.cta}`}
+      className="relative block h-full min-h-72 overflow-hidden bg-[#100e0c]">
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" fill="none" aria-hidden="true">
-        <path d="M310 -10 C280 50 345 100 325 160 C308 212 350 250 335 310" stroke="#C6A56B" strokeOpacity=".13" strokeWidth="38" />
-        <g stroke="#F5F0E8" strokeOpacity=".1" strokeWidth="1.2">
-          <path d="M-10 60 L290 28 M-10 118 L300 92 M-10 232 L305 222 M-10 278 L320 274 M45 -10 L62 310 M112 -10 L124 310 M250 -10 L262 310" />
+        <g stroke="#F5F0E8" strokeOpacity=".13" strokeWidth="2">
+          <path d="M-10 60 H124 M20 -10 V194 M124 40 L260 30 V-10 M260 30 L262 100 H410 M330 100 V191 M94 120 H20 M328 191 V310 M245 192 V310 M245 252 H328 M60 194 V310 M-10 262 H152" />
         </g>
-        <g stroke="#C6A56B" strokeOpacity=".38" strokeWidth="2.4">
-          <path d="M-10 176 L410 150 M184 -10 L200 310" />
+        <g stroke="#C6A56B" strokeOpacity=".4" strokeLinejoin="round">
+          <path strokeWidth="4" d="M124 -10 V40 L92 86 L94 194 M152 193 V310" />
+          <path strokeWidth="9" strokeOpacity=".3" d="M-10 196 L410 190" />
         </g>
-        <path className="map-route" pathLength={1} d="M70 310 L62 171.5 L192.5 163.4" stroke="#E4CC9D" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <path className="map-route" pathLength={1} d="M-10 196 L200 193 V134" stroke="#E4CC9D" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="240" y="216" textAnchor="middle" fill="#F5F0E8" fillOpacity=".75" fontSize="12.5">{location.street}</text>
+        <circle className="map-ring" cx="200" cy="104" r="26" stroke="#E4CC9D" />
+        <g className="map-pin">
+          <path d="M200 134 C188 122 174 116 174 100 A26 26 0 1 1 226 100 C226 116 212 122 200 134 Z" fill="#DDC28F" />
+          <circle cx="200" cy="100" r="9" fill="#090909" />
+        </g>
       </svg>
-      {live ? (
-        <iframe title={eventConfig.venue.name} src={googleMapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-          className="map-tone absolute inset-0 size-full border-0" />
-      ) : (
-        <span className="map-pin absolute top-[54%] left-[48%] grid size-14 -translate-x-1/2 -translate-y-full place-items-center rounded-full gold-surface text-night">
-          <MapPin size={24} strokeWidth={1.6} aria-hidden="true" />
-        </span>
-      )}
-    </div>
+    </a>
   );
 }

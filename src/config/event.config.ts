@@ -19,12 +19,8 @@ export const eventConfig = {
 
   venue: {
     name: 'Royal Hall',
-    lat: 47.1196752,
-    lng: 51.8651727,
-    /** Google place id: makes the button open this exact venue. Leave '' to use lat/lng. */
-    googlePlaceId: 'ChIJQeDip-npo0ERgJ_5ugCUFuk',
-    /** Optional second map link. '' hides it. */
-    twoGisUrl: 'https://2gis.kz/atyrau/geo/70000001035680236/51.865278,47.119764',
+    /** Opens from the map and the button. To change: 2GIS → the venue → Share → copy the link. */
+    mapUrl: 'https://2gis.kz/atyrau/geo/70000001035680236/51.865278,47.119764',
   },
 
   /** Replace the files in public/media, or put full https:// addresses here. */
@@ -111,7 +107,7 @@ const kk = {
       party: { title: 'Мерекелік кеш', description: 'Ән мен биге толы көңілді кеш.' },
     },
   },
-  location: { heading: 'Мерекелік кештің мекенжайы', cta: 'Картадан көру', twoGis: '2ГИС-те ашу' },
+  location: { heading: 'Мерекелік кештің мекенжайы', cta: '2ГИС-те ашу', street: 'Сұлтан Бейбарыс даңғылы' },
   rsvp: {
     heading: 'Қатысатыныңызды растаңыз',
     subtitle: 'Келуіңізді алдын ала хабарласаңыз, бізге үлкен көмек болар еді.',
@@ -176,7 +172,7 @@ const en: SiteText = {
       party: { title: 'Festive evening', description: 'A joyful evening of song and dance.' },
     },
   },
-  location: { heading: 'Where we celebrate', cta: 'View on the map', twoGis: 'Open in 2GIS' },
+  location: { heading: 'Where we celebrate', cta: 'Open in 2GIS', street: 'Sultan Beibarys Avenue' },
   rsvp: {
     heading: 'Please confirm your attendance',
     subtitle: 'Letting us know in advance would help us a great deal.',
