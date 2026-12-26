@@ -71,11 +71,11 @@
   /* The photo dissolves into the silk under the text. */
   .hero-photo {
     /* Measured from the bottom, because the text always takes the same height there. */
-    mask-image: linear-gradient(180deg, #000 calc(100% - 450px), rgb(0 0 0 / .36) calc(100% - 370px), rgb(0 0 0 / .2) calc(100% - 250px), transparent calc(100% - 135px));
+    mask-image: linear-gradient(180deg, #000 calc(100% - 490px), rgb(0 0 0 / .34) calc(100% - 405px), rgb(0 0 0 / .18) calc(100% - 270px), transparent calc(100% - 135px));
   }
   /* Hides the moving silk behind the photo, so the picture itself stays still. */
   .hero-veil {
-    background: linear-gradient(180deg, var(--color-rose) calc(100% - 450px), transparent calc(100% - 330px));
+    background: linear-gradient(180deg, var(--color-rose) calc(100% - 480px), transparent calc(100% - 350px));
   }
   @media (orientation: landscape) {
     .hero-veil {
