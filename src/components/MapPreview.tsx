@@ -4,7 +4,10 @@ import { eventConfig } from '../config/event.config';
 import { useLanguage } from '../lib/language';
 import { isTwoGisReachable, twoGisUrl, twoGisWidgetUrl } from '../lib/twoGis';
 
-/** Live 2GIS widget. The drawn plan shows until it is ready, and stays if 2GIS does not answer. */
+/**
+ * 2GIS map used as a still picture: it ignores touches, so the page scrolls over it and a tap
+ * reaches the link below. The drawn plan shows until it is ready, and stays if 2GIS does not answer.
+ */
 export function MapPreview() {
   const box = useRef<HTMLDivElement>(null);
   const near = useInView(box, { once: true, margin: '300px 0px 300px 0px' });
@@ -24,8 +27,8 @@ export function MapPreview() {
     <div ref={box} className="relative h-full min-h-100">
       <StreetPlan />
       {reachable && (
-        <iframe title={`${eventConfig.venue.name}, 2GIS`} src={twoGisWidgetUrl} onLoad={() => setReady(true)}
-          className={`absolute inset-0 size-full border-0 bg-ivory transition-opacity duration-700 ${ready ? '' : 'pointer-events-none opacity-0'}`} />
+        <iframe title={`${eventConfig.venue.name}, 2GIS`} tabIndex={-1} aria-hidden="true" src={twoGisWidgetUrl} onLoad={() => setReady(true)}
+          className={`pointer-events-none absolute inset-0 size-full border-0 bg-ivory transition-opacity duration-700 ${ready ? '' : 'opacity-0'}`} />
       )}
     </div>
   );
