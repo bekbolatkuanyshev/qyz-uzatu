@@ -16,7 +16,7 @@ Replace these files in `public/media`, keeping the names:
 
 | File | Shape | Aim for |
 | --- | --- | --- |
-| `madina-light-mobile.webp` | vertical, 1280×1600 | under 300 KB |
+| `madina-tall-mobile.webp` | vertical, 1200×2130 | under 300 KB |
 | `madina-light-desktop.webp` | horizontal, 2300×1400 | under 400 KB |
 | `og-light.jpg` | 1200×630 | the picture WhatsApp shows with the link |
 

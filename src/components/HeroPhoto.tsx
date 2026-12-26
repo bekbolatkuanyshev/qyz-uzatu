@@ -9,7 +9,7 @@ export function HeroPhoto() {
       <div className="hero-veil absolute inset-0" />
       <picture>
         <source media="(orientation: portrait)" srcSet={heroPhoto.mobile} />
-        <img src={heroPhoto.desktop} alt="" className="hero-photo absolute inset-x-0 top-0 h-[60svh] w-full object-cover object-top landscape:h-full landscape:object-[70%_30%]" />
+        <img src={heroPhoto.desktop} alt="" className="hero-photo absolute inset-0 size-full object-cover object-top landscape:object-[70%_30%]" />
       </picture>
     </div>
   );
