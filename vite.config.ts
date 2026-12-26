@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
   const meta: Record<string, string> = {
     '%TITLE%': `${text.title} · ${text.bride}`,
     '%DESCRIPTION%': `${date.day} ${date.month} ${date.year} · ${eventConfig.venue.name}, ${text.address}`,
-    '%OG_IMAGE%': `${siteUrl}/media/og-photo.jpg`,
+    '%OG_IMAGE%': `${siteUrl}/media/og-champagne.jpg`,
   };
 
   return {
