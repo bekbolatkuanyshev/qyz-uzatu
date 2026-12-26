@@ -18,9 +18,9 @@ Replace these files in `public/media`, keeping the names:
 | --- | --- | --- |
 | `hero-soft-mobile.jpg` | vertical, 1080×1920 | under 250 KB |
 | `hero-soft-desktop.jpg` | horizontal, 1920×1080 | under 300 KB |
-| `og-champagne.jpg` | 1200×630 | the picture WhatsApp shows with the link |
+| `og-soft.jpg` | 1200×630 | the picture WhatsApp shows with the link |
 
-`og-champagne.jpg` is a picture, so redo it if the names or date change.
+`og-soft.jpg` is a picture, so redo it if the names or date change.
 
 The first screen shows Мадина's photo, without motion. Text sits in the lower half on phones and on the left on wide screens, so keep the person near the top centre or on the right. `ivory-*` is the moving background of the other sections.
 
