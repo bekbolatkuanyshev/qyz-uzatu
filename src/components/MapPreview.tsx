@@ -1,12 +1,42 @@
+import { useInView } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { eventConfig } from '../config/event.config';
 import { useLanguage } from '../lib/language';
+import { isTwoGisReachable, twoGisUrl, twoGisWidgetUrl } from '../lib/twoGis';
 
-/** Plan of the streets around the venue, drawn to scale. Opens the venue in 2GIS. */
+/** Live 2GIS widget. The drawn plan shows until it is ready, and stays if 2GIS does not answer. */
 export function MapPreview() {
+  const box = useRef<HTMLDivElement>(null);
+  const near = useInView(box, { once: true, margin: '300px 0px 300px 0px' });
+  const [reachable, setReachable] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!near) return;
+    let active = true;
+    void isTwoGisReachable().then((ok) => active && setReachable(ok));
+    return () => {
+      active = false;
+    };
+  }, [near]);
+
+  return (
+    <div ref={box} className="relative h-full min-h-100">
+      <StreetPlan />
+      {reachable && (
+        <iframe title={`${eventConfig.venue.name}, 2GIS`} src={twoGisWidgetUrl} onLoad={() => setReady(true)}
+          className={`absolute inset-0 size-full border-0 bg-ivory transition-opacity duration-700 ${ready ? '' : 'pointer-events-none opacity-0'}`} />
+      )}
+    </div>
+  );
+}
+
+/** Streets around the venue, drawn to scale. Opens the venue in 2GIS. */
+function StreetPlan() {
   const { location } = useLanguage().text;
   return (
-    <a href={eventConfig.venue.mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`${eventConfig.venue.name}: ${location.cta}`}
-      className="relative block h-full min-h-72 overflow-hidden bg-[#100e0c]">
+    <a href={twoGisUrl} target="_blank" rel="noopener noreferrer" aria-label={`${eventConfig.venue.name}: ${location.cta}`}
+      className="absolute inset-0 block overflow-hidden bg-[#100e0c]">
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" fill="none" aria-hidden="true">
         <g stroke="#F5F0E8" strokeOpacity=".13" strokeWidth="2">
           <path d="M-10 60 H124 M20 -10 V194 M124 40 L260 30 V-10 M260 30 L262 100 H410 M330 100 V191 M94 120 H20 M328 191 V310 M245 192 V310 M245 252 H328 M60 194 V310 M-10 262 H152" />

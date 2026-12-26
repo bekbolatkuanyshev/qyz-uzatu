@@ -19,8 +19,8 @@ export const eventConfig = {
 
   venue: {
     name: 'Royal Hall',
-    /** Opens from the map and the button. To change: 2GIS → the venue → Share → copy the link. */
-    mapUrl: 'https://2gis.kz/atyrau/geo/70000001035680236/51.865278,47.119764',
+    /** 2GIS: the number at the end of the venue's address, 2gis.kz/atyrau/firm/NUMBER */
+    twoGis: { city: 'atyrau', firmId: '70000001035680236', lat: 47.119764, lng: 51.865278, zoom: 16 },
   },
 
   /** Replace the files in public/media, or put full https:// addresses here. */
@@ -76,7 +76,7 @@ const kk = {
   title: 'Қыз Ұзату',
   bride: 'Мадина',
   hosts: 'Ахмет – Батима',
-  address: 'Атырау қаласы',
+  address: 'Атырау қаласы, Сұлтан Бейбарыс даңғылы, 460',
   months: ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'],
   nav: { home: 'Басты бет', program: 'Бағдарлама', location: 'Мекенжай', openMenu: 'Мәзір', closeMenu: 'Жабу' },
   hero: {
@@ -143,7 +143,7 @@ const en: SiteText = {
   title: 'Qyz Uzatu',
   bride: 'Madina',
   hosts: 'Akhmet & Batima',
-  address: 'Atyrau, Kazakhstan',
+  address: '460 Sultan Beibarys Avenue, Atyrau',
   months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   nav: { home: 'Home', program: 'Programme', location: 'Venue', openMenu: 'Menu', closeMenu: 'Close' },
   hero: {
