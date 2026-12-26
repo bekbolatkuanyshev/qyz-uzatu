@@ -12,9 +12,9 @@ export function Rsvp() {
   const [sent, setSent] = useState<{ attending: boolean } | null>(null);
 
   return (
-    <Section id="rsvp" heading={rsvp.heading} subtitle={rsvp.subtitle} className="bg-surface/65">
+    <Section id="rsvp" heading={rsvp.heading} subtitle={rsvp.subtitle}>
       <Reveal delay={0.1} className="mx-auto mt-12 max-w-xl">
-        <InView className="liquid-glass glass-solid rounded-[1.75rem] px-5 py-8 sm:p-11">
+        <InView className="paper-card rounded-[1.75rem] px-5 py-8 sm:p-11">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={sent ? 'success' : 'form'} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
               {sent ? (

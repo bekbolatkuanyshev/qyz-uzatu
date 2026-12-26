@@ -25,7 +25,7 @@ export function Hero() {
         <motion.p {...rise(0)} className="max-w-[19rem] landscape:mt-7 text-[0.8125rem] leading-relaxed font-medium tracking-[0.14em] text-balance text-cocoa uppercase sm:max-w-none">
           {hero.label}
         </motion.p>
-        <motion.h1 {...rise(1)} className="gold-text bronze-text mt-1 font-display text-[clamp(3.5rem,20vw,9rem)] landscape:-ml-[0.06em] landscape:text-[clamp(3.4rem,9.5vw,9rem)] whitespace-nowrap">
+        <motion.h1 {...rise(1)} className="gold-text mt-1 font-display text-[clamp(3.5rem,20vw,9rem)] landscape:-ml-[0.06em] landscape:text-[clamp(3.4rem,9.5vw,9rem)] whitespace-nowrap">
           {text.title}
         </motion.h1>
         <motion.p {...rise(2)} className="mt-1 font-display text-[2.75rem] text-cocoa sm:text-6xl">
@@ -42,7 +42,7 @@ export function Hero() {
           {hero.subtitle}
         </motion.p>
         <motion.div {...rise(5)} className="mt-7">
-          <ButtonLink variant="bronze" href="#rsvp">{hero.cta}</ButtonLink>
+          <ButtonLink href="#rsvp">{hero.cta}</ButtonLink>
         </motion.div>
       </div>
     </section>

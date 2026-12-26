@@ -13,17 +13,6 @@ export function Navbar() {
     { href: '#location', label: nav.location },
   ];
   const [open, setOpen] = useState(false);
-  const [overPage, setOverPage] = useState(false);
-
-  // Beige glass over the photo, dark glass over the page and behind the open menu.
-  const light = !overPage && !open;
-
-  useEffect(() => {
-    const onScroll = () => setOverPage(window.scrollY > window.innerHeight * 0.6);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -34,10 +23,10 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
-      <nav className={`liquid-glass mx-auto max-w-5xl rounded-[1.75rem] pr-2 pl-5 transition-colors duration-500 ${light ? 'bg-beige/75 text-cocoa' : 'bg-night/75 text-ivory'}`} aria-label={nav.openMenu}>
+      <nav className="liquid-glass mx-auto max-w-5xl rounded-[1.75rem] pr-2 pl-5 bg-beige/80 text-cocoa" aria-label={nav.openMenu}>
         <div className="flex h-14 items-center justify-between">
           <a href="#home" className="flex h-11 items-center gap-3" onClick={() => setOpen(false)}>
-            <Ornament className={`w-8 ${light ? 'text-bronze' : 'text-gold'}`} />
+            <Ornament className="w-8 text-bronze" />
             <span className="font-display text-[1.7rem] font-normal">{text.title}</span>
           </a>
 
@@ -54,7 +43,7 @@ export function Navbar() {
 
           <button type="button" lang={language === 'kk' ? 'en' : 'kk'} onClick={() => setLanguage(language === 'kk' ? 'en' : 'kk')}
             aria-label={language === 'kk' ? 'English' : 'Қазақша'}
-            className={`h-11 min-w-12 cursor-pointer rounded-full px-3 text-[0.9375rem] transition-colors duration-300 ${light ? 'font-semibold text-bronze hover:text-cocoa' : 'font-medium text-gold-light hover:text-ivory'}`}>
+            className="h-11 min-w-12 cursor-pointer rounded-full px-3 text-[0.9375rem] transition-colors duration-300 font-semibold text-bronze hover:text-cocoa">
             {language === 'kk' ? 'EN' : 'ҚАЗ'}
           </button>
 
@@ -71,8 +60,8 @@ export function Navbar() {
               initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 0.7, 0.25, 1] }}>
               {links.map((link) => (
-                <li key={link.href} className="border-t border-ivory/10 last:pb-2">
-                  <a href={link.href} className="flex h-14 items-center font-display text-2xl text-ivory" onClick={() => setOpen(false)}>
+                <li key={link.href} className="border-t border-cocoa/15 last:pb-2">
+                  <a href={link.href} className="flex h-14 items-center font-display text-2xl text-cocoa" onClick={() => setOpen(false)}>
                     {link.label}
                   </a>
                 </li>

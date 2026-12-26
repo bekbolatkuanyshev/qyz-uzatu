@@ -1,5 +1,4 @@
 import { MotionConfig } from 'framer-motion';
-import { GoldDust } from './components/GoldDust';
 import { LanguageProvider } from './lib/language';
 import { Navbar } from './components/Navbar';
 import { SilkBackground } from './components/SilkBackground';
@@ -16,8 +15,7 @@ export function App() {
     <LanguageProvider>
     <MotionConfig reducedMotion="user">
       <Navbar />
-      <SilkBackground tone="dark" scope="page" />
-      <GoldDust />
+      <SilkBackground />
       <main>
         <Hero />
         <Invitation />

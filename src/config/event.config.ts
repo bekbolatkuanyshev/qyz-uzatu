@@ -27,20 +27,12 @@ export const eventConfig = {
   media: {
     /** The still photo on the first screen: vertical for phones, horizontal for wide screens. */
     heroPhoto: { mobile: 'media/hero-photo-mobile.jpg', desktop: 'media/hero-photo-desktop.jpg' },
-    /** Moving silk behind the other sections: dark ones, and the ivory invitation. */
+    /** Moving silk behind everything below the first screen. */
     silk: {
-      dark: {
-        videoMobile: 'media/silk-mobile.mp4',
-        videoDesktop: 'media/silk-desktop.mp4',
-        posterMobile: 'media/silk-mobile.jpg',
-        posterDesktop: 'media/silk-desktop.jpg',
-      },
-      ivory: {
-        videoMobile: 'media/ivory-mobile.mp4',
-        videoDesktop: 'media/ivory-desktop.mp4',
-        posterMobile: 'media/ivory-mobile.jpg',
-        posterDesktop: 'media/ivory-desktop.jpg',
-      },
+      videoMobile: 'media/ivory-mobile.mp4',
+      videoDesktop: 'media/ivory-desktop.mp4',
+      posterMobile: 'media/ivory-mobile.jpg',
+      posterDesktop: 'media/ivory-desktop.jpg',
     },
   },
 
@@ -50,8 +42,6 @@ export const eventConfig = {
   /** Flowing silk behind every section. false keeps a still picture. */
   movingBackground: true,
 
-  /** Slow gold dust floating over the page. */
-  goldDust: true,
 
   /** Hours of the evening. Titles and descriptions are in the texts below, under the same icon name. */
   program: [

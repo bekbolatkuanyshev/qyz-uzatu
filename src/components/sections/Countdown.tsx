@@ -16,10 +16,10 @@ export function Countdown() {
   ];
 
   return (
-    <Section heading={left.finished ? finished : heading} className="bg-night/45">
+    <Section heading={left.finished ? finished : heading}>
       {!left.finished && (
         <Reveal delay={0.15} className="mt-14">
-          <dl className="mx-auto grid max-w-4xl grid-cols-4 divide-x divide-gold/25 border-y border-gold/25" role="timer">
+          <dl className="mx-auto grid max-w-4xl grid-cols-4 divide-x divide-gold/50 border-y border-gold/50" role="timer">
             {items.map(({ value, label: [one, other] }) => (
               <div key={other} className="flex flex-col-reverse items-center py-7 sm:py-10">
                 <dt className="mt-2 text-[0.8125rem] text-muted sm:text-base">{value === 1 ? one : other}</dt>
