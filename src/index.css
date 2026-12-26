@@ -175,11 +175,12 @@
     background-color: rgba(198, 165, 107, 0.12);
     box-shadow: 0 0 34px -4px rgba(198, 165, 107, 0.45);
   }
-  .map-open {
+  /* The clip sits inside the observed box: Chrome does not report a fully clipped box as visible. */
+  .map-open > a > * {
     clip-path: inset(0 100% 0 0);
     transition: clip-path 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
   }
-  .map-open.is-seen {
+  .map-open.is-seen > a > * {
     clip-path: inset(0);
   }
   .map-route {
@@ -314,10 +315,10 @@
     animation: none !important;
     transition: none !important;
   }
-  .word, .step-icon, .step-text, .step-line, .stagger > *, .hairline, .map-pin, .map-open {
+  .word, .step-icon, .step-text, .step-line, .stagger > *, .hairline, .map-pin, .map-open > a > * {
     transform: none !important;
   }
-  .word, .step-icon, .step-text, .step-line, .stagger > *, .hairline, .map-pin, .map-open, .draw-in svg path, .map-route {
+  .word, .step-icon, .step-text, .step-line, .stagger > *, .hairline, .map-pin, .map-open > a > *, .draw-in svg path, .map-route {
     opacity: 1 !important;
     filter: none !important;
     clip-path: none !important;

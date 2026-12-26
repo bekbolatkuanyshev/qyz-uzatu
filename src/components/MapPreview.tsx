@@ -19,16 +19,18 @@ export function MapPreview() {
   return (
     <a ref={box} href={twoGisUrl} target="_blank" rel="noopener noreferrer" aria-label={`${eventConfig.venue.name}: ${location.cta}`}
       className="relative block h-full min-h-100 overflow-hidden bg-[#100e0c]">
-      <StreetPlan />
-      {src && (
-        <span className={`absolute inset-0 transition-opacity duration-700 ${ready ? '' : 'opacity-0'}`}>
-          <img src={src} alt="" onLoad={() => setReady(true)} className="size-full object-cover" />
-          <svg viewBox="0 0 48 60" aria-hidden="true" className="absolute top-1/2 left-1/2 h-15 w-12 -translate-x-1/2 -translate-y-full drop-shadow-[0_4px_6px_rgb(0_0_0/.45)]">
-            <path d="M24 59 C13 45 2 38 2 24 A22 22 0 1 1 46 24 C46 38 35 45 24 59 Z" fill="#090909" stroke="#DDC28F" strokeWidth="2.5" />
-            <circle cx="24" cy="24" r="8" fill="#DDC28F" />
-          </svg>
-        </span>
-      )}
+      <span className="absolute inset-0">
+        <StreetPlan />
+        {src && (
+          <span className={`absolute inset-0 transition-opacity duration-700 ${ready ? '' : 'opacity-0'}`}>
+            <img src={src} alt="" onLoad={() => setReady(true)} className="size-full object-cover" />
+            <svg viewBox="0 0 48 60" aria-hidden="true" className="absolute top-1/2 left-1/2 h-15 w-12 -translate-x-1/2 -translate-y-full drop-shadow-[0_4px_6px_rgb(0_0_0/.45)]">
+              <path d="M24 59 C13 45 2 38 2 24 A22 22 0 1 1 46 24 C46 38 35 45 24 59 Z" fill="#090909" stroke="#DDC28F" strokeWidth="2.5" />
+              <circle cx="24" cy="24" r="8" fill="#DDC28F" />
+            </svg>
+          </span>
+        )}
+      </span>
     </a>
   );
 }
