@@ -16,7 +16,7 @@ export function BackgroundVideo() {
   useVideoFade(ref, media.fadeSeconds, showVideo);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-wine" aria-hidden="true">
+    <div className="absolute inset-0 overflow-hidden bg-beige" aria-hidden="true">
       <img
         src={portrait ? media.posterMobile : media.posterDesktop}
         alt=""

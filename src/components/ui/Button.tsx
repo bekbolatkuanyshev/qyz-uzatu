@@ -5,6 +5,7 @@ const BASE =
   'transition duration-300 active:scale-[.98] disabled:pointer-events-none disabled:opacity-60';
 const VARIANTS = {
   glass: 'liquid-glass text-ivory hover:bg-gold/20',
+  bronze: 'bronze-surface text-ivory hover:brightness-110',
   gold: 'gold-surface text-night hover:brightness-110',
 };
 

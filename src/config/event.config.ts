@@ -25,10 +25,10 @@ export const eventConfig = {
 
   /** Replace the files in public/media, or put full https:// addresses here. */
   media: {
-    videoMobile: 'media/hero-gold-mobile.mp4',
-    videoDesktop: 'media/hero-gold-desktop.mp4',
-    posterMobile: 'media/hero-gold-mobile.jpg',
-    posterDesktop: 'media/hero-gold-desktop.jpg',
+    videoMobile: 'media/hero-beige-mobile.mp4',
+    videoDesktop: 'media/hero-beige-desktop.mp4',
+    posterMobile: 'media/hero-beige-mobile.jpg',
+    posterDesktop: 'media/hero-beige-desktop.jpg',
     /** Moving silk behind the other sections: dark ones, and the ivory invitation. */
     silk: {
       dark: {
