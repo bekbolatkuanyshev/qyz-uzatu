@@ -1,0 +1,317 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #090909;
+  --color-surface: #151311;
+  --color-gold: #c6a56b;
+  --color-gold-light: #e4cc9d;
+  --color-ivory: #f5f0e8;
+  --color-muted: #b8b0a3;
+  --color-alert: #f0a58f;
+  --color-glass: rgba(255, 255, 255, 0.04);
+
+  /* Both cover every Kazakh letter (Қ Ұ Ғ Ң Ә Ө Ү І). */
+  --font-display: 'Cormorant Infant', Georgia, serif;
+  --font-sans: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-night);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-variant-numeric: lining-nums; /* Raleway's default figures sit unevenly */
+    color: var(--color-ivory);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-weight: 400;
+  }
+  .font-display {
+    font-style: italic;
+    font-weight: 300;
+    font-variant-numeric: lining-nums;
+    line-height: 1.15;
+    font-synthesis: none;
+  }
+  .font-digits {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.15;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .liquid-glass {
+    position: relative;
+    background-color: var(--color-glass);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.01) 45%, rgba(198, 165, 107, 0.07));
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 18px 50px -24px rgba(0, 0, 0, 0.8);
+  }
+  /* Large cards: no blur, because re-blurring moving silk every frame is heavy for phones. */
+  .glass-solid {
+    background-color: rgba(13, 11, 10, 0.78);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  /* The lit rim of the glass: brighter where the light enters and leaves. */
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(150deg, rgba(228, 204, 157, 0.7), rgba(255, 255, 255, 0.1) 35%, rgba(255, 255, 255, 0.05) 65%, rgba(228, 204, 157, 0.45));
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .gold-surface {
+    background-image: linear-gradient(120deg, #c6a56b, #e4cc9d 50%, #c6a56b);
+  }
+  .gold-text {
+    padding: 0.15em 0.14em 0.25em; /* room for loops and tails, which the clip would cut */
+    margin: -0.15em -0.08em -0.25em;
+    background-image: linear-gradient(170deg, #f8efdc 15%, #e4cc9d 55%, #c6a56b 95%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(9, 9, 9, 0.5), transparent 16%, transparent 28%, rgba(9, 9, 9, 0.78) 50%, rgba(9, 9, 9, 0.92) 72%, #090909);
+  }
+  /* Short phones: the text starts higher, so the shade does too. */
+  @media (orientation: portrait) and (max-height: 740px) {
+    .hero-shade {
+      background: linear-gradient(180deg, rgba(9, 9, 9, 0.5), transparent 14%, transparent 18%, rgba(9, 9, 9, 0.68) 33%, rgba(9, 9, 9, 0.88) 55%, #090909);
+    }
+  }
+  @media (orientation: landscape) {
+    .hero-shade {
+      background:
+        linear-gradient(90deg, rgba(9, 9, 9, 0.92), rgba(9, 9, 9, 0.8) 36%, transparent 66%),
+        linear-gradient(180deg, rgba(9, 9, 9, 0.5), transparent 22%, transparent 70%, #090909);
+    }
+  }
+  .closing-shade {
+    background: linear-gradient(180deg, rgba(21, 19, 17, 0.65), rgba(9, 9, 9, 0.25) 25%, rgba(9, 9, 9, 0.45) 65%, rgba(9, 9, 9, 0.9));
+  }
+  .map-tone {
+    filter: invert(0.92) hue-rotate(180deg) sepia(0.35) saturate(0.7) brightness(0.92);
+  }
+  .ornament-draw path {
+    stroke-dasharray: 1;
+    animation: draw 2.4s cubic-bezier(0.5, 0, 0.2, 1) 0.2s backwards;
+  }
+  /* ---- Section motion. Everything waits for .is-seen, set once by InView / Words / ProgramStep. ---- */
+  .word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.35em);
+    transition: opacity 0.9s ease-out, filter 0.9s ease-out, transform 1.1s cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  .is-seen .word {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  .draw-in svg path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset 2.4s cubic-bezier(0.5, 0, 0.2, 1) 0.2s, opacity 0.3s 0.2s;
+  }
+  .draw-in svg g path {
+    transition-delay: 0.9s;
+  }
+  .draw-in.is-seen svg path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .draw-in .hairline {
+    transform: scaleX(0);
+    transition: transform 1.4s cubic-bezier(0.22, 0.7, 0.25, 1) 0.8s;
+  }
+  .draw-in.is-seen .hairline {
+    transform: none;
+  }
+  .step-line {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
+  }
+  .step-icon {
+    transform: scale(0.8);
+    opacity: 0.35;
+    transition: transform 0.9s cubic-bezier(0.2, 1.3, 0.4, 1), opacity 0.6s, background-color 0.9s, box-shadow 0.9s;
+  }
+  .step-text {
+    opacity: 0;
+    transform: translateX(18px);
+    transition: opacity 0.9s ease-out 0.15s, transform 0.9s cubic-bezier(0.22, 0.7, 0.25, 1) 0.15s;
+  }
+  .step.is-seen .step-line,
+  .step.is-seen .step-text {
+    opacity: 1;
+    transform: none;
+  }
+  .step.is-seen .step-icon {
+    opacity: 1;
+    transform: none;
+    background-color: rgba(198, 165, 107, 0.12);
+    box-shadow: 0 0 34px -4px rgba(198, 165, 107, 0.45);
+  }
+  .map-open {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.5s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
+  }
+  .map-open.is-seen {
+    clip-path: inset(0);
+  }
+  .map-route {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset 1.8s ease-in-out 1.3s, opacity 0.2s 1.3s;
+  }
+  .is-seen .map-route {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .map-pin {
+    opacity: 0;
+  }
+  .is-seen .map-pin {
+    opacity: 1;
+    animation: pin 0.8s cubic-bezier(0.2, 1.3, 0.4, 1) 2.7s backwards;
+  }
+  .map-pin::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid var(--color-gold-light);
+    opacity: 0;
+    animation: ring 3s ease-out 3.6s infinite;
+  }
+  .stagger > * {
+    opacity: 0;
+  }
+  .is-seen .stagger > * {
+    opacity: 1;
+    animation: field 0.8s cubic-bezier(0.22, 0.7, 0.25, 1) backwards;
+  }
+  .is-seen .stagger > :nth-child(2) { animation-delay: 0.12s; }
+  .is-seen .stagger > :nth-child(3) { animation-delay: 0.24s; }
+  .is-seen .stagger > :nth-child(4) { animation-delay: 0.36s; }
+  .is-seen .stagger > :nth-child(5) { animation-delay: 0.48s; }
+
+  /* Countdown digits: the gradient sits on each digit so it can move. */
+  .gold-digit {
+    background-image: linear-gradient(170deg, #f8efdc 15%, #e4cc9d 55%, #c6a56b 95%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .digit-in { animation: digit-in 0.6s cubic-bezier(0.22, 0.7, 0.25, 1); }
+  .digit-out { animation: digit-out 0.6s cubic-bezier(0.22, 0.7, 0.25, 1) forwards; }
+
+  /* Light passing over gold and glass. */
+  .gold-sweep {
+    background-image:
+      linear-gradient(105deg, transparent 44%, rgba(255, 255, 255, 0.95) 50%, transparent 56%),
+      linear-gradient(170deg, #f8efdc 15%, #e4cc9d 55%, #c6a56b 95%);
+    background-size: 300% 100%, 100% 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat;
+    animation: sweep 9s ease-in-out 2s infinite;
+  }
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.38) 50%, transparent 65%);
+    transform: translateX(-110%);
+    animation: sheen 7s ease-in-out 3s infinite;
+    pointer-events: none;
+  }
+  .success-check path {
+    stroke-dasharray: 40;
+    animation: check 0.6s ease-out 0.45s backwards;
+  }
+  .success-ring {
+    opacity: 0;
+    animation: ring 1.6s ease-out 0.3s;
+  }
+}
+
+@keyframes digit-in {
+  from { transform: translateY(80%); opacity: 0; }
+}
+@keyframes digit-out {
+  to { transform: translateY(-80%); opacity: 0; }
+}
+@keyframes sweep {
+  0% { background-position: 100% 0, 0 0; }
+  30%, 100% { background-position: 0 0, 0 0; }
+}
+@keyframes sheen {
+  0% { transform: translateX(-110%); }
+  28%, 100% { transform: translateX(110%); }
+}
+@keyframes pin {
+  from { transform: translateY(-46px); opacity: 0; }
+}
+@keyframes field {
+  from { transform: translateY(20px); opacity: 0; }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  10% { opacity: 1; }
+}
+@keyframes check {
+  from { stroke-dashoffset: 40; }
+}
+@keyframes ring {
+  from { opacity: 0.9; transform: scale(0.8); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .digit-out { display: none; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .word, .step-icon, .step-text, .step-line, .stagger > *, .hairline, .map-pin, .map-open {
+    transform: none !important;
+  }
+  .word, .step-icon, .step-text, .step-line, .stagger > *, .hairline, .map-pin, .map-open, .draw-in svg path, .map-route {
+    opacity: 1 !important;
+    filter: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
