@@ -2,11 +2,12 @@
 
 @theme {
   --color-ivory: #f5f0e8;
-  --color-beige: #e2ccae;
+  --color-champagne: #f2e9db; /* first screen */
   --color-cocoa: #3a2115; /* text */
   --color-muted: #6b5445;
-  --color-bronze: #784a1c; /* lettering and buttons */
-  --color-gold: #b8935a; /* lines and ornaments */
+  --color-bronze: #6d5540; /* muted bronze lettering */
+  --color-coffee: #46301f; /* buttons */
+  --color-gold: #a48d6d; /* lines and ornaments */
   --color-alert: #a5311b;
 
   /* Both cover every Kazakh letter (Қ Ұ Ғ Ң Ә Ө Ү І). */
@@ -56,31 +57,31 @@
   .paper-card {
     position: relative;
     background-color: rgb(255 251 244 / .82);
-    border: 1px solid rgb(184 147 90 / .4);
+    border: 1px solid rgb(164 141 109 / .4);
     box-shadow: 0 24px 60px -34px rgb(58 33 21 / .5);
   }
   .gold-text {
     padding: 0.15em 0.14em 0.25em; /* room for loops and tails, which the clip would cut */
     margin: -0.15em -0.08em -0.25em;
-    background-image: linear-gradient(170deg, #96601f 15%, #7d4d1a 55%, #623a14 95%);
+    background-image: linear-gradient(170deg, #8a6f52 10%, #6d5540 55%, #543e2c 95%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
   }
   .hero-shade {
-    background: linear-gradient(180deg, transparent 36%, rgb(226 204 174 / .78) 54%, rgb(226 204 174 / .92) 70%, var(--color-beige) 86%, var(--color-ivory));
+    background: linear-gradient(180deg, transparent 36%, rgb(242 233 219 / .78) 54%, rgb(242 233 219 / .92) 70%, var(--color-champagne) 86%, var(--color-ivory));
   }
   /* Short phones: the text starts higher, so the shade does too. */
   @media (orientation: portrait) and (max-height: 740px) {
     .hero-shade {
-      background: linear-gradient(180deg, transparent 25%, rgb(226 204 174 / .76) 42%, rgb(226 204 174 / .92) 60%, var(--color-beige) 88%, var(--color-ivory));
+      background: linear-gradient(180deg, transparent 25%, rgb(242 233 219 / .76) 42%, rgb(242 233 219 / .92) 60%, var(--color-champagne) 88%, var(--color-ivory));
     }
   }
   @media (orientation: landscape) {
     .hero-shade {
       background:
         linear-gradient(180deg, transparent 84%, var(--color-ivory)),
-        linear-gradient(90deg, rgb(226 204 174 / .94), rgb(226 204 174 / .85) 44%, transparent 66%);
+        linear-gradient(90deg, rgb(242 233 219 / .94), rgb(242 233 219 / .85) 44%, transparent 66%);
     }
   }
   .ornament-draw path {
@@ -165,7 +166,7 @@
 
   /* Countdown digits: the gradient sits on each digit so it can move. */
   .gold-digit {
-    background-image: linear-gradient(170deg, #96601f 15%, #7d4d1a 55%, #623a14 95%);
+    background-image: linear-gradient(170deg, #8a6f52 10%, #6d5540 55%, #543e2c 95%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -173,8 +174,8 @@
   .digit-in { animation: digit-in 0.6s cubic-bezier(0.22, 0.7, 0.25, 1); }
   .digit-out { animation: digit-out 0.6s cubic-bezier(0.22, 0.7, 0.25, 1) forwards; }
 
-  .bronze-surface {
-    background-image: linear-gradient(120deg, #744619, #966029 50%, #744619);
+  .coffee-surface {
+    background-image: linear-gradient(120deg, #3d2a1e, #553d2d 50%, #3d2a1e);
   }
   /* Light passing over the button. */
   .sheen {

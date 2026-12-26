@@ -20,7 +20,7 @@ export const eventConfig = {
   /** Replace the files in public/media, or put full https:// addresses here. */
   media: {
     /** The still photo on the first screen: vertical for phones, horizontal for wide screens. */
-    heroPhoto: { mobile: 'media/hero-photo-mobile.jpg', desktop: 'media/hero-photo-desktop.jpg' },
+    heroPhoto: { mobile: 'media/hero-natural-mobile.jpg', desktop: 'media/hero-natural-desktop.jpg' },
     /** Moving silk behind everything below the first screen. */
     silk: {
       videoMobile: 'media/ivory-mobile.mp4',
@@ -36,8 +36,6 @@ export const eventConfig = {
   /** Flowing silk behind every section. false keeps a still picture. */
   movingBackground: true,
 
-
-  /** Hours of the evening. Titles and descriptions are in the texts below, under the same icon name. */
   rsvp: { maxGuests: 10, maxMessageLength: 500 },
 };
 

@@ -17,7 +17,7 @@ export function RsvpSuccess({ attending, onReset }: Props) {
     <div ref={ref} tabIndex={-1} role="status" className="flex scroll-mt-28 flex-col items-center py-8 text-center outline-none">
       <div className="relative grid size-24 place-items-center">
         <span className="success-ring absolute inset-0 rounded-full border border-gold" aria-hidden="true" />
-        <motion.span className="grid size-20 place-items-center rounded-full bronze-surface text-ivory"
+        <motion.span className="grid size-20 place-items-center rounded-full coffee-surface text-ivory"
           initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.7, ease: [0.2, 1.3, 0.4, 1] }}>
           <Check size={34} strokeWidth={1.8} className="success-check" aria-hidden="true" />
         </motion.span>

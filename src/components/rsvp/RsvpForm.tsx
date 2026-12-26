@@ -74,7 +74,7 @@ export function RsvpForm({ onSuccess }: { onSuccess: (attending: boolean) => voi
                   selected ? 'border-bronze bg-gold/20 text-cocoa' : `${errors.attending ? 'border-alert' : 'border-cocoa/20'} text-cocoa/85 hover:border-gold/50`
                 }`}>
                 <input ref={value ? yesRef : undefined} type="radio" name="attending" className="sr-only" checked={selected} onChange={() => change({ attending: value })} />
-                <span aria-hidden="true" className={`grid size-6 shrink-0 place-items-center rounded-full border ${selected ? 'bronze-surface border-transparent text-ivory' : 'border-cocoa/40'}`}>
+                <span aria-hidden="true" className={`grid size-6 shrink-0 place-items-center rounded-full border ${selected ? 'coffee-surface border-transparent text-ivory' : 'border-cocoa/40'}`}>
                   {selected && <Check size={14} strokeWidth={3} />}
                 </span>
                 {label}
