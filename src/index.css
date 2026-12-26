@@ -5,7 +5,7 @@
   --color-surface: #151311;
   --color-gold: #c6a56b;
   --color-gold-light: #e4cc9d;
-  --color-bronze: #80602c; /* gold for ivory backgrounds */
+  --color-wine: #461e16; /* the warm shade of the first screen */
   --color-ivory: #f5f0e8;
   --color-muted: #b8b0a3;
   --color-alert: #f0a58f;
@@ -94,21 +94,20 @@
     -webkit-background-clip: text;
     color: transparent;
   }
-  /* The first screen melts into ivory, the colour of the invitation right below it. */
   .hero-shade {
-    background: linear-gradient(180deg, transparent 30%, rgb(245 240 232 / .82) 48%, rgb(245 240 232 / .94) 66%, var(--color-ivory) 88%);
+    background: linear-gradient(180deg, transparent 30%, rgb(70 30 22 / .7) 49%, rgb(70 30 22 / .9) 70%, var(--color-wine));
   }
   /* Short phones: the text starts higher, so the shade does too. */
   @media (orientation: portrait) and (max-height: 740px) {
     .hero-shade {
-      background: linear-gradient(180deg, transparent 17%, rgb(245 240 232 / .8) 33%, rgb(245 240 232 / .93) 55%, var(--color-ivory) 88%);
+      background: linear-gradient(180deg, transparent 17%, rgb(70 30 22 / .66) 33%, rgb(70 30 22 / .88) 55%, var(--color-wine));
     }
   }
   @media (orientation: landscape) {
     .hero-shade {
       background:
-        linear-gradient(90deg, rgb(245 240 232 / .95), rgb(245 240 232 / .88) 44%, transparent 66%),
-        linear-gradient(180deg, transparent 72%, var(--color-ivory));
+        linear-gradient(90deg, rgb(70 30 22 / .9), rgb(70 30 22 / .78) 38%, transparent 64%),
+        linear-gradient(180deg, transparent 76%, rgb(70 30 22 / .7));
     }
   }
   .closing-shade {
@@ -239,11 +238,6 @@
     background-position: 100% 0, 0 0;
     background-repeat: no-repeat;
     animation: sweep 9s ease-in-out 2s infinite;
-  }
-  .bronze-text {
-    background-image:
-      linear-gradient(105deg, transparent 44%, rgb(208 168 98 / .95) 50%, transparent 56%),
-      linear-gradient(170deg, #a87f3e 15%, #8a6630 55%, #6f5222 95%);
   }
   .sheen {
     position: relative;
