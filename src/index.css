@@ -2,11 +2,12 @@
 
 @theme {
   --color-ivory: #f5f0e8;
-  --color-champagne: #f4ebe4; /* first screen */
-  --color-cocoa: #4a2a1e; /* text */
+  --color-champagne: #f4ebe4;
+  --color-rose: #ecd6d0; /* dusty rose, first screen */
+  --color-cocoa: #4a2c27; /* text */
   --color-muted: #6b5445;
   --color-bronze: #7d5a43; /* muted bronze lettering */
-  --color-coffee: #7f543b; /* buttons */
+  --color-coffee: #5e3d36; /* buttons */
   --color-gold: #aa865f; /* lines and ornaments */
   --color-alert: #a5311b;
 
@@ -63,28 +64,32 @@
   .gold-text {
     padding: 0.15em 0.14em 0.25em; /* room for loops and tails, which the clip would cut */
     margin: -0.15em -0.08em -0.25em;
-    background-image: linear-gradient(170deg, #6b4231 10%, #56321f 90%);
+    background-image: linear-gradient(170deg, #64403a 10%, #4a2c27 90%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
   }
-  /* The photo fades out on every side, so there is no edge between it and the silk. */
-  .hero-photo {
-    mask-image: linear-gradient(180deg, #000 36%, rgb(0 0 0 / .45) 47%, transparent 57%), linear-gradient(90deg, rgb(0 0 0 / .15), #000 22%, #000 84%, rgb(0 0 0 / .35));
-    mask-composite: intersect;
+  /* Dusty Rose & Cocoa: on the first screen the lines and ornaments turn rose. */
+  .dusty-rose {
+    --color-gold: #a8736d;
   }
-  .hero-silk {
-    mask-image: linear-gradient(180deg, #000 78%, transparent);
+  /* The photo fades out below and at the sides, so there is no edge between it and the silk. */
+  .hero-photo {
+    mask-image: linear-gradient(180deg, #000 58%, rgb(0 0 0 / .4) 74%, transparent 92%), linear-gradient(90deg, rgb(0 0 0 / .4), #000 14%, #000 90%, rgb(0 0 0 / .5));
+    mask-composite: intersect;
   }
   /* Short phones: the text starts higher, so the photo ends higher. */
   @media (orientation: portrait) and (max-height: 740px) {
     .hero-photo {
-      mask-image: linear-gradient(180deg, #000 28%, rgb(0 0 0 / .45) 39%, transparent 52%), linear-gradient(90deg, rgb(0 0 0 / .15), #000 22%, #000 84%, rgb(0 0 0 / .35));
+      mask-image: linear-gradient(180deg, #000 40%, rgb(0 0 0 / .35) 58%, transparent 78%), linear-gradient(90deg, rgb(0 0 0 / .4), #000 14%, #000 90%, rgb(0 0 0 / .5));
     }
+  }
+  .hero-silk {
+    mask-image: linear-gradient(180deg, #000 80%, transparent);
   }
   @media (orientation: landscape) {
     .hero-photo {
-      mask-image: linear-gradient(180deg, #000 70%, transparent), linear-gradient(90deg, transparent 26%, rgb(0 0 0 / .3) 44%, #000 60%);
+      mask-image: linear-gradient(180deg, #000 74%, transparent), linear-gradient(90deg, transparent 26%, rgb(0 0 0 / .3) 44%, #000 60%);
     }
   }
   /* ---- Section motion. Everything waits for .is-seen, set once by InView / Words. ---- */
@@ -165,7 +170,7 @@
 
   /* Countdown digits: the gradient sits on each digit so it can move. */
   .gold-digit {
-    background-image: linear-gradient(170deg, #6b4231 10%, #56321f 90%);
+    background-image: linear-gradient(170deg, #64403a 10%, #4a2c27 90%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -174,7 +179,7 @@
   .digit-out { animation: digit-out 0.6s cubic-bezier(0.22, 0.7, 0.25, 1) forwards; }
 
   .coffee-surface {
-    background-image: linear-gradient(120deg, #7a5038, #8c6047 50%, #7a5038);
+    background-image: linear-gradient(120deg, #55362f, #6b473f 50%, #55362f);
   }
   /* Light passing over the button. */
   .sheen {

@@ -16,8 +16,8 @@ Replace these files in `public/media`, keeping the names:
 
 | File | Shape | Aim for |
 | --- | --- | --- |
-| `hero-soft-mobile.jpg` | vertical, 1080×1920 | under 250 KB |
-| `hero-soft-desktop.jpg` | horizontal, 1920×1080 | under 300 KB |
+| `madina-mobile.webp` | vertical, 1280×1600 | under 300 KB |
+| `madina-desktop.webp` | horizontal, 2300×1400 | under 400 KB |
 | `og-soft.jpg` | 1200×630 | the picture WhatsApp shows with the link |
 
 `og-soft.jpg` is a picture, so redo it if the names or date change.

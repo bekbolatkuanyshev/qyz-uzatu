@@ -19,7 +19,7 @@ export function Hero() {
   const { hero } = text;
   const date = formatEventDate(eventConfig.startsAt, text.months);
   return (
-    <section id="home" className="relative flex min-h-svh flex-col justify-end overflow-hidden px-5 pt-40 pb-9 landscape:justify-center landscape:pt-28 landscape:pb-14">
+    <section id="home" className="dusty-rose relative flex min-h-svh flex-col justify-end overflow-hidden px-5 pt-40 pb-9 landscape:justify-center landscape:pt-28 landscape:pb-14">
       <HeroPhoto />
       <LanguageSwitch />
       <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center landscape:items-start landscape:text-left">
