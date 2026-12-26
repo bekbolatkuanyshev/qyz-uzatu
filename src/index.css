@@ -2,12 +2,12 @@
 
 @theme {
   --color-ivory: #f5f0e8;
-  --color-champagne: #f2e9db; /* first screen */
-  --color-cocoa: #3a2115; /* text */
+  --color-champagne: #f4ebe4; /* first screen */
+  --color-cocoa: #4a2a1e; /* text */
   --color-muted: #6b5445;
-  --color-bronze: #6d5540; /* muted bronze lettering */
-  --color-coffee: #46301f; /* buttons */
-  --color-gold: #a48d6d; /* lines and ornaments */
+  --color-bronze: #7d5a43; /* muted bronze lettering */
+  --color-coffee: #7f543b; /* buttons */
+  --color-gold: #aa865f; /* lines and ornaments */
   --color-alert: #a5311b;
 
   /* Both cover every Kazakh letter (Қ Ұ Ғ Ң Ә Ө Ү І). */
@@ -63,30 +63,29 @@
   .gold-text {
     padding: 0.15em 0.14em 0.25em; /* room for loops and tails, which the clip would cut */
     margin: -0.15em -0.08em -0.25em;
-    background-image: linear-gradient(170deg, #8a6f52 10%, #6d5540 55%, #543e2c 95%);
+    background-image: linear-gradient(170deg, #6b4231 10%, #56321f 90%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
   }
-  .hero-shade {
-    background: linear-gradient(180deg, transparent 36%, rgb(242 233 219 / .78) 54%, rgb(242 233 219 / .92) 70%, var(--color-champagne) 86%, var(--color-ivory));
+  /* The photo fades out on every side, so there is no edge between it and the silk. */
+  .hero-photo {
+    mask-image: linear-gradient(180deg, #000 36%, rgb(0 0 0 / .45) 47%, transparent 57%), linear-gradient(90deg, rgb(0 0 0 / .15), #000 22%, #000 84%, rgb(0 0 0 / .35));
+    mask-composite: intersect;
   }
-  /* Short phones: the text starts higher, so the shade does too. */
+  .hero-silk {
+    mask-image: linear-gradient(180deg, #000 78%, transparent);
+  }
+  /* Short phones: the text starts higher, so the photo ends higher. */
   @media (orientation: portrait) and (max-height: 740px) {
-    .hero-shade {
-      background: linear-gradient(180deg, transparent 25%, rgb(242 233 219 / .76) 42%, rgb(242 233 219 / .92) 60%, var(--color-champagne) 88%, var(--color-ivory));
+    .hero-photo {
+      mask-image: linear-gradient(180deg, #000 28%, rgb(0 0 0 / .45) 39%, transparent 52%), linear-gradient(90deg, rgb(0 0 0 / .15), #000 22%, #000 84%, rgb(0 0 0 / .35));
     }
   }
   @media (orientation: landscape) {
-    .hero-shade {
-      background:
-        linear-gradient(180deg, transparent 84%, var(--color-ivory)),
-        linear-gradient(90deg, rgb(242 233 219 / .94), rgb(242 233 219 / .85) 44%, transparent 66%);
+    .hero-photo {
+      mask-image: linear-gradient(180deg, #000 70%, transparent), linear-gradient(90deg, transparent 26%, rgb(0 0 0 / .3) 44%, #000 60%);
     }
-  }
-  .ornament-draw path {
-    stroke-dasharray: 1;
-    animation: draw 2.4s cubic-bezier(0.5, 0, 0.2, 1) 0.2s backwards;
   }
   /* ---- Section motion. Everything waits for .is-seen, set once by InView / Words. ---- */
   .word {
@@ -166,7 +165,7 @@
 
   /* Countdown digits: the gradient sits on each digit so it can move. */
   .gold-digit {
-    background-image: linear-gradient(170deg, #8a6f52 10%, #6d5540 55%, #543e2c 95%);
+    background-image: linear-gradient(170deg, #6b4231 10%, #56321f 90%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -175,7 +174,7 @@
   .digit-out { animation: digit-out 0.6s cubic-bezier(0.22, 0.7, 0.25, 1) forwards; }
 
   .coffee-surface {
-    background-image: linear-gradient(120deg, #3d2a1e, #553d2d 50%, #3d2a1e);
+    background-image: linear-gradient(120deg, #7a5038, #8c6047 50%, #7a5038);
   }
   /* Light passing over the button. */
   .sheen {
@@ -216,10 +215,6 @@
 }
 @keyframes field {
   from { transform: translateY(20px); opacity: 0; }
-}
-@keyframes draw {
-  from { stroke-dashoffset: 1; opacity: 0; }
-  10% { opacity: 1; }
 }
 @keyframes check {
   from { stroke-dashoffset: 40; }

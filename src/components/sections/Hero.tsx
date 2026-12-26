@@ -5,7 +5,7 @@ import { useLanguage } from '../../lib/language';
 import { HeroPhoto } from '../HeroPhoto';
 import { LanguageSwitch } from '../LanguageSwitch';
 import { ButtonLink } from '../ui/Button';
-import { Ornament } from '../ui/Ornament';
+import { OrnamentDivider } from '../ui/Ornament';
 
 
 const rise = (order: number) => ({
@@ -23,18 +23,18 @@ export function Hero() {
       <HeroPhoto />
       <LanguageSwitch />
       <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center landscape:items-start landscape:text-left">
-        <Ornament draw className="hidden w-20 text-bronze landscape:block" />
-        <motion.h1 {...rise(0)} className="gold-text landscape:mt-5 font-display text-[clamp(3.5rem,20vw,9rem)] landscape:-ml-[0.06em] landscape:text-[clamp(3.4rem,9.5vw,9rem)] whitespace-nowrap">
+        <motion.h1 {...rise(0)} className="gold-text font-display text-[clamp(3.5rem,20vw,9rem)] landscape:-ml-[0.06em] landscape:text-[clamp(3.4rem,9.5vw,9rem)] whitespace-nowrap">
           {text.title}
         </motion.h1>
         <motion.p {...rise(1)} className="mt-1 font-display text-[2.75rem] text-cocoa sm:text-6xl">
           {text.bride}
         </motion.p>
-        <motion.p {...rise(2)} className="mt-5 flex items-center gap-5 text-base font-medium text-cocoa">
+        <motion.div {...rise(2)} className="mt-4"><OrnamentDivider /></motion.div>
+        <motion.p {...rise(2)} className="mt-4 flex items-center gap-5 text-base font-medium text-cocoa">
           <span>{date.day}</span>
-          <span className="h-5 w-px bg-bronze" aria-hidden="true" />
+          <span className="h-5 w-px bg-gold" aria-hidden="true" />
           <span className="uppercase tracking-[0.08em]">{date.month}</span>
-          <span className="h-5 w-px bg-bronze" aria-hidden="true" />
+          <span className="h-5 w-px bg-gold" aria-hidden="true" />
           <span>{date.year}</span>
         </motion.p>
         <motion.p {...rise(3)} className="mt-5 max-w-md text-[1.0625rem] leading-relaxed font-normal text-pretty text-cocoa/90">

@@ -49,7 +49,7 @@ export function SilkBackground() {
       {near && !still && (
         <video ref={video} src={portrait ? silk.videoMobile : silk.videoDesktop} poster={poster} muted loop playsInline preload="auto" disablePictureInPicture className={fill} />
       )}
-      <div className="absolute inset-0 bg-ivory/40" />
+      <div className="absolute inset-0 bg-champagne/45" />
     </div>
   );
 }

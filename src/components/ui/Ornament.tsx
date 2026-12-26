@@ -6,15 +6,13 @@ const LEAF = 'M60 4 L66 13 L60 22 L54 13 Z';
 
 interface Props {
   className?: string;
-  /** Draws itself once on load. */
-  draw?: boolean;
 }
 
-export function Ornament({ className = '', draw = false }: Props) {
+export function Ornament({ className = '' }: Props) {
   if (!eventConfig.showOrnaments) return null;
   return (
     <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"
-      className={`${draw ? 'ornament-draw' : ''} ${className}`}>
+      className={className}>
       <path pathLength={1} d={HORN} />
       <path pathLength={1} d={HORN} transform="matrix(-1 0 0 1 120 0)" />
       <path pathLength={1} d={LEAF} strokeLinejoin="round" />

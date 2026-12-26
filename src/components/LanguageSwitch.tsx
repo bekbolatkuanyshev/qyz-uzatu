@@ -9,7 +9,7 @@ const OPTIONS = [
 export function LanguageSwitch() {
   const { language, setLanguage } = useLanguage();
   return (
-    <div role="group" aria-label="Тіл / Language" className="absolute top-4 right-4 z-10 flex rounded-full bg-champagne/90 p-0.5 sm:top-6 sm:right-6">
+    <div role="group" aria-label="Тіл / Language" className="absolute top-4 right-4 z-10 flex rounded-full bg-champagne/90 ring-1 ring-white/70 p-0.5 sm:top-6 sm:right-6">
       {OPTIONS.map(({ code, label, name }) => {
         const active = code === language;
         return (

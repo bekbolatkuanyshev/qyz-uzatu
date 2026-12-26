@@ -47,11 +47,11 @@ function StreetPlan() {
         <path strokeWidth="4" d="M124 -10 V40 L92 86 L94 194 M152 193 V310" />
         <path strokeWidth="9" strokeOpacity=".3" d="M-10 196 L410 190" />
       </g>
-      <path className="map-route" pathLength={1} d="M-10 196 L200 193 V134" stroke="#8a6f52" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path className="map-route" pathLength={1} d="M-10 196 L200 193 V134" stroke="#8c6047" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       <text x="240" y="216" textAnchor="middle" fill="#3a2115" fillOpacity=".85" fontSize="12.5">{location.street}</text>
-      <circle className="map-ring" cx="200" cy="104" r="26" stroke="#8a6f52" />
+      <circle className="map-ring" cx="200" cy="104" r="26" stroke="#8c6047" />
       <g className="map-pin">
-        <path d="M200 134 C188 122 174 116 174 100 A26 26 0 1 1 226 100 C226 116 212 122 200 134 Z" fill="#46301f" />
+        <path d="M200 134 C188 122 174 116 174 100 A26 26 0 1 1 226 100 C226 116 212 122 200 134 Z" fill="#7a5038" />
         <circle cx="200" cy="100" r="9" fill="#f5f0e8" />
       </g>
     </svg>

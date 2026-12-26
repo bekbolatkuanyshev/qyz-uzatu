@@ -20,7 +20,9 @@ export const eventConfig = {
   /** Replace the files in public/media, or put full https:// addresses here. */
   media: {
     /** The still photo on the first screen: vertical for phones, horizontal for wide screens. */
-    heroPhoto: { mobile: 'media/hero-natural-mobile.jpg', desktop: 'media/hero-natural-desktop.jpg' },
+    heroPhoto: { mobile: 'media/hero-soft-mobile.jpg', desktop: 'media/hero-soft-desktop.jpg' },
+    /** Still, pale silk around that photo. */
+    heroSilk: { mobile: 'media/hero-silk-mobile.jpg', desktop: 'media/hero-silk-desktop.jpg' },
     /** Moving silk behind everything below the first screen. */
     silk: {
       videoMobile: 'media/ivory-mobile.mp4',
