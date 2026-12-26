@@ -20,7 +20,7 @@ export const eventConfig = {
   /** Replace the files in public/media, or put full https:// addresses here. */
   media: {
     /** The still photo on the first screen: vertical for phones, horizontal for wide screens. */
-    heroPhoto: { mobile: 'media/madina-mobile.webp', desktop: 'media/madina-desktop.webp' },
+    heroPhoto: { mobile: 'media/madina-light-mobile.webp', desktop: 'media/madina-light-desktop.webp' },
     /** Still, dusty rose silk around that photo. */
     heroSilk: { mobile: 'media/rose-silk-mobile.jpg', desktop: 'media/rose-silk-desktop.jpg' },
     /** Moving silk behind everything below the first screen. */
