@@ -5,6 +5,7 @@
   --color-surface: #151311;
   --color-gold: #c6a56b;
   --color-gold-light: #e4cc9d;
+  --color-bronze: #80602c; /* gold for ivory backgrounds */
   --color-ivory: #f5f0e8;
   --color-muted: #b8b0a3;
   --color-alert: #f0a58f;
@@ -93,20 +94,21 @@
     -webkit-background-clip: text;
     color: transparent;
   }
+  /* The first screen melts into ivory, the colour of the invitation right below it. */
   .hero-shade {
-    background: linear-gradient(180deg, rgba(9, 9, 9, 0.5), transparent 16%, transparent 28%, rgba(9, 9, 9, 0.78) 50%, rgba(9, 9, 9, 0.92) 72%, #090909);
+    background: linear-gradient(180deg, transparent 30%, rgb(245 240 232 / .82) 48%, rgb(245 240 232 / .94) 66%, var(--color-ivory) 88%);
   }
   /* Short phones: the text starts higher, so the shade does too. */
   @media (orientation: portrait) and (max-height: 740px) {
     .hero-shade {
-      background: linear-gradient(180deg, rgba(9, 9, 9, 0.5), transparent 14%, transparent 18%, rgba(9, 9, 9, 0.68) 33%, rgba(9, 9, 9, 0.88) 55%, #090909);
+      background: linear-gradient(180deg, transparent 17%, rgb(245 240 232 / .8) 33%, rgb(245 240 232 / .93) 55%, var(--color-ivory) 88%);
     }
   }
   @media (orientation: landscape) {
     .hero-shade {
       background:
-        linear-gradient(90deg, rgba(9, 9, 9, 0.92), rgba(9, 9, 9, 0.8) 36%, transparent 66%),
-        linear-gradient(180deg, rgba(9, 9, 9, 0.5), transparent 22%, transparent 70%, #090909);
+        linear-gradient(90deg, rgb(245 240 232 / .95), rgb(245 240 232 / .88) 44%, transparent 66%),
+        linear-gradient(180deg, transparent 72%, var(--color-ivory));
     }
   }
   .closing-shade {
@@ -237,6 +239,11 @@
     background-position: 100% 0, 0 0;
     background-repeat: no-repeat;
     animation: sweep 9s ease-in-out 2s infinite;
+  }
+  .bronze-text {
+    background-image:
+      linear-gradient(105deg, transparent 44%, rgb(208 168 98 / .95) 50%, transparent 56%),
+      linear-gradient(170deg, #a87f3e 15%, #8a6630 55%, #6f5222 95%);
   }
   .sheen {
     position: relative;
