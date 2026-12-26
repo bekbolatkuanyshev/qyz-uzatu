@@ -19,9 +19,9 @@ Replace these files in `public/media`, keeping the names:
 | `hero-gold-mobile.mp4` | vertical, 720×1280 | 8–15 s, under 2 MB, no sound |
 | `hero-gold-desktop.mp4` | horizontal, 1280×720 | 8–15 s, under 4 MB, no sound |
 | `hero-gold-mobile.jpg`, `hero-gold-desktop.jpg` | a still from each video | under 100 KB |
-| `og.jpg` | 1200×630 | the picture WhatsApp shows with the link |
+| `og-gold.jpg` | 1200×630 | the picture WhatsApp shows with the link |
 
-`og.jpg` is a picture, so redo it if the names or date change.
+`og-gold.jpg` is a picture, so redo it if the names or date change.
 
 The film on the first screen is made from Мадина's photo. Text sits in the lower half on phones and on the left on wide screens, so keep the person near the top centre or on the right. `silk-*` and `ivory-*` are the moving backgrounds of the other sections.
 
