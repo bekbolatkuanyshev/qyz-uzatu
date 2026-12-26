@@ -63,7 +63,6 @@ const kk = {
   months: ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'],
   nav: { home: 'Басты бет', program: 'Бағдарлама', location: 'Мекенжай', openMenu: 'Мәзір', closeMenu: 'Жабу' },
   hero: {
-    label: 'Сіздерді қуанышымызға ортақтасуға шақырамыз',
     subtitle:
       'Өміріміздің ең ерекше сәттерінің бірінде сіздерді ортамыздан көру біз үшін үлкен қуаныш.',
     cta: 'Шақыруды қабылдау',
@@ -130,7 +129,6 @@ const en: SiteText = {
   months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   nav: { home: 'Home', program: 'Programme', location: 'Venue', openMenu: 'Menu', closeMenu: 'Close' },
   hero: {
-    label: 'We invite you to share in our joy',
     subtitle: 'It would be a great joy to have you with us at one of the most special moments of our lives.',
     cta: 'Accept the invitation',
   },

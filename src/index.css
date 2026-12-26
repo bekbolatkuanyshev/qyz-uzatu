@@ -75,12 +75,12 @@
     color: transparent;
   }
   .hero-shade {
-    background: linear-gradient(180deg, transparent 30%, rgb(226 204 174 / .78) 48%, rgb(226 204 174 / .92) 68%, var(--color-beige) 86%, var(--color-ivory));
+    background: linear-gradient(180deg, transparent 36%, rgb(226 204 174 / .78) 54%, rgb(226 204 174 / .92) 70%, var(--color-beige) 86%, var(--color-ivory));
   }
   /* Short phones: the text starts higher, so the shade does too. */
   @media (orientation: portrait) and (max-height: 740px) {
     .hero-shade {
-      background: linear-gradient(180deg, transparent 17%, rgb(226 204 174 / .76) 33%, rgb(226 204 174 / .92) 55%, var(--color-beige) 88%, var(--color-ivory));
+      background: linear-gradient(180deg, transparent 25%, rgb(226 204 174 / .76) 42%, rgb(226 204 174 / .92) 60%, var(--color-beige) 88%, var(--color-ivory));
     }
   }
   @media (orientation: landscape) {
