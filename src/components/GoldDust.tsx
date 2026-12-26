@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { eventConfig } from '../config/event.config';
 
 const COUNT = 26;
@@ -7,7 +7,9 @@ const COUNT = 26;
 /** The dust from the opening film, carried through the page. It floats above backgrounds and below text. */
 export function GoldDust() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const enabled = !useReducedMotion() && eventConfig.goldDust;
+  // Phones already get the dust inside the silk film; a second animated layer only slows them down.
+  const [touch] = useState(() => window.matchMedia('(pointer: coarse)').matches);
+  const enabled = !useReducedMotion() && !touch && eventConfig.goldDust;
 
   useEffect(() => {
     const canvas = ref.current;

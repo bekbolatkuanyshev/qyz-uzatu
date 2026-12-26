@@ -27,7 +27,7 @@ export function SilkBackground({ tone, scope }: Props) {
     if (scope === 'page') {
       // The opening film covers this one completely at the top of the page.
       const update = () => {
-        const past = window.scrollY > window.innerHeight * 0.4;
+        const past = window.scrollY > window.innerHeight * 0.9;
         setVisible(past);
         if (past) setNear(true);
       };
@@ -50,6 +50,7 @@ export function SilkBackground({ tone, scope }: Props) {
     const element = video.current;
     if (!element) return;
     element.muted = true;
+    element.playbackRate = 1.3;
     const sync = () => {
       if (visible && !document.hidden) void element.play().catch(() => undefined);
       else element.pause();

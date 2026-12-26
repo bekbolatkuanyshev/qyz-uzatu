@@ -10,7 +10,7 @@ import { Ornament } from '../ui/Ornament';
 const rise = (order: number) => ({
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 1.1, delay: 0.3 + order * 0.16, ease: [0.22, 0.7, 0.25, 1] as [number, number, number, number] },
+  transition: { duration: 0.8, delay: 0.1 + order * 0.1, ease: [0.22, 0.7, 0.25, 1] as [number, number, number, number] },
 });
 
 export function Hero() {

@@ -11,7 +11,7 @@ interface Props {
 }
 
 /** Text that comes into focus word by word. */
-export function Words({ text, className = '', wordClassName = '', step = 0.12 }: Props) {
+export function Words({ text, className = '', wordClassName = '', step = 0.08 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const seen = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
   return (

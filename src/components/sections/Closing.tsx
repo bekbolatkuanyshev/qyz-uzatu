@@ -14,8 +14,8 @@ export function Closing() {
       <div className="closing-shade absolute inset-0 -z-10" aria-hidden="true" />
       <InView className="draw-in mx-auto flex max-w-3xl flex-1 flex-col items-center justify-center py-28">
         <Ornament className="w-20 text-gold sm:w-24" />
-        <h2 className="mt-9 font-display text-[clamp(2.4rem,12.5vw,7rem)] text-balance"><Words text={closing.heading} wordClassName="gold-text" step={0.2} /></h2>
-        <Reveal delay={0.7}>
+        <h2 className="mt-9 font-display text-[clamp(2.4rem,12.5vw,7rem)] text-balance"><Words text={closing.heading} wordClassName="gold-text" step={0.11} /></h2>
+        <Reveal delay={0.4}>
         <p className="mt-8 font-display text-[2rem] text-ivory sm:text-4xl">
           {closing.regards}
           <br />

@@ -17,7 +17,7 @@ export function Invitation() {
           <OrnamentDivider className="my-9" />
           {invitation.paragraphs.map((paragraph, index) => (
             <p key={index} className="mt-6 text-[1.125rem] font-normal leading-[1.8] text-pretty text-night/80 sm:text-xl sm:leading-[1.8]">
-              <Words text={paragraph} step={0.045} />
+              <Words text={paragraph} step={0.025} />
             </p>
           ))}
         </div>
