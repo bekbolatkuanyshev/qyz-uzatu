@@ -84,10 +84,14 @@
       mask-image: linear-gradient(180deg, #000 40%, rgb(0 0 0 / .35) 58%, transparent 78%), linear-gradient(90deg, rgb(0 0 0 / .4), #000 14%, #000 90%, rgb(0 0 0 / .5));
     }
   }
-  .hero-silk {
-    mask-image: linear-gradient(180deg, #000 80%, transparent);
+  /* Keeps the silk still-looking behind the photo and lets it end in the colour of the next section. */
+  .hero-veil {
+    background: linear-gradient(180deg, var(--color-rose) 30%, transparent 48%, transparent 82%, var(--color-champagne));
   }
   @media (orientation: landscape) {
+    .hero-veil {
+      background: linear-gradient(180deg, transparent 80%, var(--color-champagne));
+    }
     .hero-photo {
       mask-image: linear-gradient(180deg, #000 74%, transparent), linear-gradient(90deg, transparent 26%, rgb(0 0 0 / .3) 44%, #000 60%);
     }

@@ -22,7 +22,7 @@ Replace these files in `public/media`, keeping the names:
 
 `og-light.jpg` is a picture, so redo it if the names or date change.
 
-The first screen shows Мадина's photo, without motion. Text sits in the lower half on phones and on the left on wide screens, so keep the person near the top centre or on the right. `ivory-*` is the moving background of the other sections.
+The first screen shows Мадина's photo, without motion. Text sits in the lower half on phones and on the left on wide screens, so keep the person near the top centre or on the right. `rose-silk-*` moves under the text there, `ivory-*` behind the other sections.
 
 ## Turn on RSVP (Supabase)
 
